@@ -1,0 +1,20 @@
+<div class="container">
+  <app-search-bar [(search)]="search"></app-search-bar>
+</div>
+
+<div id="card-list">
+  <!---Angular utilise track pour voir quel objet a été supprimé,ajouté ou modifier du DOM-->
+  @for (monster of filteredMonsters(); track monster.name; let i=$index){
+    <div>
+      Index {{i}}
+    </div>
+    <app-playings-cards [monster]="monster"/>
+  }@empty {
+    <div class="center">No monsters found!</div>
+  }
+</div>
+@if (filteredMonsters().length >0){
+  <div class="center">Found {{filteredMonsters().length}} monsters</div>
+}
+<div class="center"><button (click)="addMonster()">Add Generic Monster</button></div><br/>
+

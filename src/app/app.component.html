@@ -1,0 +1,51 @@
+<!-- <div id="card-list">
+    <app-playings-cards />
+    <app-playings-cards [monster]="monster1"/>
+</div> -->
+
+<!-- POUR VOIR LE NOMBRE DE FOIS QU4ON APPUI SUR LE SEARCH
+<app-search-bar 
+(searchButtonClicked)="increaseCount()"
+[(search)]="search"
+/>
+
+Search: {{search}} <br/>
+Click count: {{count}} -->
+<!-- <app-search-bar [(search)] = "search"></app-search-bar> -->
+
+<!-- <div class="container">
+  <app-search-bar [(search)]="search"></app-search-bar>
+</div>
+
+<div id="card-list">
+  -Angular utilise track pour voir quel objet a été supprimé,ajouté ou modifier du DOM-->
+  <!--@for (monster of filteredMonsters(); track monster.name; let i=$index){
+    <div>
+      Index {{i}}
+    </div>
+    <app-playings-cards [monster]="monster"/>
+  }@empty {
+    <div class="center">No monsters found!</div>
+  }
+</div>
+@if (filteredMonsters().length >0){
+  <div class="center">Found {{filteredMonsters().length}} monsters</div>
+}
+<div class="center"><button (click)="addMonster()">Add Generic Monster</button></div><br/> -->
+
+
+<!--
+<div *ngIf="filteredMonsters().length == 0; else found" class="center">No monsters found!</div>
+ <div *ngIf="filteredMonsters().length > 0"class="center">Found {{filteredMonsters().length}} monsters!</div> -->
+<!--ON VA MAINTENANT CREER UN TEMPLATE POUR SIMPLIFIER L'UTILISATION DE ngIF-->
+<!-- <div *ngIf="filteredMonsters().length == 0; then notFound else found" class="center"></div>
+<ng-template #notFound>
+  <div class="center">No monsters found!</div>
+</ng-template>
+
+<ng-template #found>
+  <div class="center">Found {{filteredMonsters().length}} monsters!</div>
+</ng-template> -->
+
+
+<router-outlet></router-outlet>
